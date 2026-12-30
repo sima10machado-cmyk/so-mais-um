@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ferramenta gratuita para preparar títulos, descrições e hashtags para YouTube Shorts.">
+  <meta name="description" content="Ferramenta gratuita para preparar ideias, títulos, descrições e hashtags para YouTube Shorts.">
+  <meta name="theme-color" content="#151515">
   <title>Só Mais Um — Shorts Tools</title>
   <link rel="stylesheet" href="src/style.css">
 </head>
@@ -12,23 +13,36 @@
     <header>
       <p class="eyebrow">FERRAMENTA GRATUITA PARA CRIADORES</p>
       <h1>SÓ MAIS UM <span>SHORTS TOOLS</span></h1>
-      <p class="intro">Prepara o texto do teu próximo Short num só lugar.</p>
+      <p class="intro">Ideias, títulos e descrições para o teu próximo Short.</p>
     </header>
+
     <section class="panel">
+      <div class="section-heading"><h2>Gerador de conteúdo</h2><span class="tag">1 · ESCREVE</span></div>
       <label for="topic">Tema ou ideia do vídeo</label>
       <input id="topic" maxlength="120" placeholder="Ex.: Pintou a vaca de zebra para afastar as moscas">
+      <div class="counter"><span id="topic-count">0</span>/120 caracteres</div>
       <label for="tone">Estilo</label>
       <select id="tone">
         <option value="fun">Divertido e absurdo</option>
         <option value="curious">Curioso e surpreendente</option>
         <option value="dramatic">Dramático</option>
+        <option value="simple">Direto e simples</option>
       </select>
       <button id="generate">Gerar sugestões</button>
-      <p class="hint">As sugestões são um ponto de partida. Revê os factos e adapta o texto ao vídeo.</p>
+      <p class="hint">As sugestões são um ponto de partida. Confirma os factos e adapta o texto ao vídeo.</p>
     </section>
+
+    <section class="panel ideas-panel">
+      <div class="section-heading"><h2>Sem ideias?</h2><span class="tag">2 · INSPIRA-TE</span></div>
+      <p class="hint">Gera uma ideia aleatória para um Short absurdo ou curioso.</p>
+      <button id="idea" class="secondary">Dá-me uma ideia</button>
+      <p id="idea-output" class="idea-output" aria-live="polite">A tua próxima ideia pode aparecer aqui.</p>
+      <button id="use-idea" class="text-button" hidden>Usar esta ideia no gerador</button>
+    </section>
+
     <section class="results" aria-live="polite">
       <article class="result-card">
-        <div class="card-heading"><h2>Título</h2><button class="copy" data-copy="title" disabled>Copiar</button></div>
+        <div class="card-heading"><h2>Título principal</h2><button class="copy" data-copy="title" disabled>Copiar</button></div>
         <p id="title" class="output empty">O título aparece aqui.</p>
       </article>
       <article class="result-card">
@@ -44,7 +58,7 @@
         <p id="hashtags" class="output empty">As hashtags aparecem aqui.</p>
       </article>
     </section>
-    <footer>Feito para o projeto Só Mais Um · Código aberto</footer>
+    <footer>Feito para o projeto Só Mais Um · Código aberto · <a href="https://github.com/sima10machado-cmyk/so-mais-um">Ver código no GitHub</a></footer>
   </main>
   <script src="src/app.js"></script>
 </body>
