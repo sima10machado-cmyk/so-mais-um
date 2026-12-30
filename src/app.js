@@ -17,8 +17,43 @@ const styles = {
     hook: "NINGUÉM ESTAVA À ESPERA!",
     lead: "E tudo mudou por causa desta ideia",
     alternatives: ["FOI A PIOR IDEIA DE SEMPRE?", "NADA VOLTOU A SER IGUAL!"]
+  },
+  simple: {
+    hook: "SÓ MAIS UM FACTO!",
+    lead: "Descobre esta história curiosa",
+    alternatives: ["JÁ TINHAS OUVIDO FALAR DISTO?", "VALE A PENA DESCOBRIR!"]
   }
 };
+
+const ideaBank = [
+  "E se os animais pudessem avaliar os humanos?",
+  "Uma cidade onde cada espirro muda a música ambiente",
+  "O objeto mais banal que seria estranho noutro planeta",
+  "Uma profissão inventada para resolver um problema ridículo",
+  "E se as regras do futebol fossem decididas por crianças?",
+  "Um museu dedicado às invenções que falharam",
+  "Como seria um restaurante onde o menu muda a cada minuto?",
+  "Uma competição para descobrir quem conta a história mais improvável?",
+  "E se os semáforos tivessem personalidade?",
+  "O que aconteceria se toda a gente tivesse de rimar durante um dia?"
+];
+
+function renderTitles(titles) {
+  const list = document.querySelector("#title-options");
+  list.replaceChildren(...titles.map(title => {
+    const item = document.createElement("li");
+    item.textContent = title;
+    return item;
+  }));
+}
+
+function enableCopy(field) {
+  document.querySelector(`[data-copy="${field}"]`).disabled = false;
+}
+
+topicInput.addEventListener("input", () => {
+  document.querySelector("#topic-count").textContent = topicInput.value.length;
+});
 
 document.querySelector("#generate").addEventListener("click", () => {
   const topic = topicInput.value.trim().replace(/[.!?]+$/g, "");
@@ -30,31 +65,37 @@ document.querySelector("#generate").addEventListener("click", () => {
     return;
   }
 
-  const style = styles[toneInput.value];
+  const style = styles[toneInput.value] || styles.fun;
+  const upperTopic = topic.toLocaleUpperCase("pt-PT");
   const titles = [
-    `${style.hook} ${topic.toLocaleUpperCase("pt-PT")}`,
-    `${style.alternatives[0]} ${topic.toLocaleUpperCase("pt-PT")}`,
-    `${style.alternatives[1]} ${topic.toLocaleUpperCase("pt-PT")}`
+    `${style.hook} ${upperTopic}`,
+    `${style.alternatives[0]} ${upperTopic}`,
+    `${style.alternatives[1]} ${upperTopic}`
   ];
-  const suggestions = {
-    title: titles[0],
-    "title-options": titles.map(title => `<li>${title}</li>`).join(""),
-    description: `😂 ${style.hook}\n\n${style.lead}: ${topic}.\n\n🔥 Assiste até ao fim!\n👍 Deixa o like e subscreve o @SoMaisUmPT para mais histórias e curiosidades!`,
-    hashtags: "#shorts #humor #curiosidades #SoMaisUmPT"
-  };
+  const description = `😂 ${style.hook}\n\n${style.lead}: ${topic}.\n\n🔥 Assiste até ao fim!\n👍 Deixa o like e subscreve o @SoMaisUmPT para mais histórias e curiosidades!`;
+  const hashtags = "#shorts #humor #curiosidades #SoMaisUmPT";
+
+  document.querySelector("#title").textContent = titles[0];
+  document.querySelector("#description").textContent = description;
+  document.querySelector("#hashtags").textContent = hashtags;
+  renderTitles(titles);
 
   for (const field of fields) {
-    const element = document.getElementById(field);
-    if (field === "title-options") {
-      element.replaceChildren(...titles.map(title => {
-        const item = document.createElement("li");
-        item.textContent = title;
-        return item;
-      }));
-    } else element.textContent = suggestions[field];
-    element.classList.remove("empty");
-    document.querySelector(`[data-copy="${field}"]`).disabled = false;
+    document.getElementById(field).classList.remove("empty");
+    enableCopy(field);
   }
+});
+
+document.querySelector("#idea").addEventListener("click", () => {
+  const idea = ideaBank[Math.floor(Math.random() * ideaBank.length)];
+  document.querySelector("#idea-output").textContent = idea;
+  document.querySelector("#use-idea").hidden = false;
+});
+
+document.querySelector("#use-idea").addEventListener("click", () => {
+  topicInput.value = document.querySelector("#idea-output").textContent;
+  topicInput.dispatchEvent(new Event("input"));
+  topicInput.focus();
 });
 
 document.querySelectorAll(".copy").forEach(button => {
