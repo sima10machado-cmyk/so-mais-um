@@ -45,8 +45,13 @@ document.querySelector("#generate").addEventListener("click", () => {
 
   for (const field of fields) {
     const element = document.getElementById(field);
-    if (field === "title-options") element.innerHTML = suggestions[field];
-    else element.textContent = suggestions[field];
+    if (field === "title-options") {
+      element.replaceChildren(...titles.map(title => {
+        const item = document.createElement("li");
+        item.textContent = title;
+        return item;
+      }));
+    } else element.textContent = suggestions[field];
     element.classList.remove("empty");
     document.querySelector(`[data-copy="${field}"]`).disabled = false;
   }
