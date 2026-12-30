@@ -22,3 +22,7 @@ h2 { font-size: 1rem; margin: 0; }
 .output { white-space: pre-wrap; line-height: 1.6; margin-bottom: 0; }
 .empty { color: #858585; }
 footer { text-align: center; color: #888; font-size: .8rem; padding: 24px 0; }
+
+#title-options { padding-left: 24px; }
+#title-options li { padding: 5px 0; }
+#title-options li + li { border-top: 1px solid #333; margin-top: 7px; padding-top: 12px; }
