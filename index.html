@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ferramenta gratuita para preparar títulos, descrições e hashtags para YouTube Shorts.">
+  <title>Só Mais Um — Shorts Tools</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">FERRAMENTA GRATUITA PARA CRIADORES</p>
+      <h1>SÓ MAIS UM <span>SHORTS TOOLS</span></h1>
+      <p class="intro">Prepara o texto do teu próximo Short num só lugar.</p>
+    </header>
+    <section class="panel">
+      <label for="topic">Tema ou ideia do vídeo</label>
+      <input id="topic" maxlength="120" placeholder="Ex.: Pintou a vaca de zebra para afastar as moscas">
+      <label for="tone">Estilo</label>
+      <select id="tone">
+        <option value="fun">Divertido e absurdo</option>
+        <option value="curious">Curioso e surpreendente</option>
+        <option value="dramatic">Dramático</option>
+      </select>
+      <button id="generate">Gerar sugestões</button>
+      <p class="hint">As sugestões são um ponto de partida. Revê os factos e adapta o texto ao vídeo.</p>
+    </section>
+    <section class="results" aria-live="polite">
+      <article class="result-card">
+        <div class="card-heading"><h2>Título</h2><button class="copy" data-copy="title" disabled>Copiar</button></div>
+        <p id="title" class="output empty">O título aparece aqui.</p>
+      </article>
+      <article class="result-card">
+        <div class="card-heading"><h2>Descrição</h2><button class="copy" data-copy="description" disabled>Copiar</button></div>
+        <p id="description" class="output empty">A descrição aparece aqui.</p>
+      </article>
+      <article class="result-card">
+        <div class="card-heading"><h2>Hashtags</h2><button class="copy" data-copy="hashtags" disabled>Copiar</button></div>
+        <p id="hashtags" class="output empty">As hashtags aparecem aqui.</p>
+      </article>
+    </section>
+    <footer>Feito para o projeto Só Mais Um · Código aberto</footer>
+  </main>
+  <script src="src/app.js"></script>
+</body>
+</html>
