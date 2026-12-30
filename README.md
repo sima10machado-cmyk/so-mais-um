@@ -1,26 +1,29 @@
 # Só Mais Um — Shorts Tools
 
-Ferramenta web simples, em português, para preparar sugestões de títulos, descrições e hashtags para vídeos YouTube Shorts.
+Ferramenta web gratuita, em português, para ajudar criadores a preparar conteúdo para YouTube Shorts.
 
 ## Funcionalidades
 
-- Campo para escrever o tema do vídeo.
-- Três estilos de escrita: divertido, curioso e dramático.
-- Geração local de título, descrição e hashtags.
+- Gera um título principal e duas alternativas.
+- Cria uma descrição e um conjunto inicial de hashtags.
+- Quatro estilos: divertido, curioso, dramático e direto.
+- Gera ideias aleatórias quando falta inspiração.
+- Permite colocar uma ideia gerada no campo do tema.
 - Botões para copiar cada resultado.
-- Não necessita de conta, servidor ou chave de API.
+- Contador de caracteres do tema.
+- Funciona localmente no navegador, sem conta, servidor ou chave de API.
 
-## Como executar
+## Como utilizar
 
-1. Abre o ficheiro `index.html` num navegador.
-2. Escreve o tema do Short e escolhe um estilo.
-3. Clica em **Gerar sugestões**.
-4. Usa os botões **Copiar** para copiar os resultados.
+1. Abre `index.html` num navegador ou ativa GitHub Pages nas definições do repositório.
+2. Escreve o tema do vídeo ou pede uma ideia aleatória.
+3. Escolhe o estilo e clica em **Gerar sugestões**.
+4. Copia o título, a descrição ou as hashtags.
 
 ## Estrutura
 
 ```text
-so-mais-um/
+.
 ├── index.html
 ├── README.md
 ├── LICENSE
@@ -29,14 +32,14 @@ so-mais-um/
     └── style.css
 ```
 
-## Limitações
+## Tecnologia
 
-As sugestões são geradas por regras simples no navegador, não por inteligência artificial. Confirma sempre a precisão de afirmações factuais antes de publicar.
+HTML, CSS e JavaScript sem dependências externas. As sugestões são geradas por regras locais; não são produzidas por IA nem verificam automaticamente factos ou tendências.
 
 ## Contribuir
 
-Sugestões e melhorias são bem-vindas. Para contribuir, cria uma branch, faz alterações claras e abre um pull request. Contribui apenas com alterações úteis e genuínas.
+Abre uma issue para reportar um erro ou sugerir uma funcionalidade. Para contribuir, cria uma branch, implementa uma melhoria útil, testa-a e abre um pull request com uma descrição clara. Evita contribuições artificiais destinadas apenas a aumentar contagens.
 
 ## Licença
 
-Este projeto está disponibilizado sob a licença MIT. Consulta o ficheiro `LICENSE`.
+Licença MIT. Consulta o ficheiro `LICENSE`.
